@@ -26,6 +26,7 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Make an encrypted ticket to access to documentation.
@@ -98,4 +99,44 @@ function local_aplcore_make_doc_url($pluginname) {
     $pluginpath = $first.':'.implode('', $pluginnamearr);
 
     return $docbaseurl.$pluginpath.':userguide&cryptoken='.$ticket;
+}
+
+/**
+ * Tells if an url points to the configured documentation site : same scheme, host and port.
+ * The language of the link may not be the current one, so all installed languages are tried.
+ * @param string $url
+ * @return bool
+ *
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+ * @SuppressWarnings(PHPMD.NPathComplexity)
+ */
+function local_aplcore_is_doc_url($url) {
+    $docbaseurl = get_config('local_aplcore', 'docbaseurl');
+    $target = parse_url($url);
+
+    if (empty($docbaseurl) || empty($target['scheme']) || empty($target['host'])) {
+        return false;
+    }
+
+    // Browsers do not read these forms the same way as PHP does.
+    if (isset($target['user']) || isset($target['pass']) || preg_match('/[\\\\\s[:cntrl:]]/', $url)) {
+        return false;
+    }
+
+    $langs = array_keys(get_string_manager()->get_list_of_translations(true));
+    $langs[] = current_language();
+    foreach (array_unique($langs) as $lang) {
+        $base = parse_url(str_replace('{lang}', $lang, $docbaseurl));
+        if (empty($base['scheme']) || empty($base['host']) || !in_array(strtolower($base['scheme']), ['http', 'https'])) {
+            continue;
+        }
+
+        $samescheme = strtolower($base['scheme']) === strtolower($target['scheme']);
+        $samehost = strtolower($base['host']) === strtolower($target['host']);
+        if ($samescheme && $samehost && ($base['port'] ?? 0) === ($target['port'] ?? 0)) {
+            return true;
+        }
+    }
+
+    return false;
 }

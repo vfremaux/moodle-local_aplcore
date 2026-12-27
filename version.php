@@ -25,6 +25,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $plugin->version  = 2026111204;   // The (date) version of this plugin.
 $plugin->requires = 2022112801;   // Requires this Moodle version.
 $plugin->component = 'local_aplcore';
@@ -34,5 +38,5 @@ $plugin->supported = [403, 405];
 // Optional dependency to report_zabbix when installed for zabbix reporting.
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0012';
+$plugin->codeincrement = '4.5.0013';
 $plugin->privacy = 'private';

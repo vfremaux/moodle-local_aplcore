@@ -3,12 +3,21 @@
 
 namespace local_aplcore\moogwai\form\elements;
 
-require_once("HTML/QuickForm/text.php");
-
 use HTML_QuickForm_input;
-use local_aplcore\core\output\templatable;
+use local_aplcore\moogwai\core\output\templatable;
 use core\output\renderer_base;
 use MoodleQuickForm;
+
+defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
+
+global $CFG;
+
+require_once('HTML/QuickForm/text.php');
 
 /**
  * simplecaptcha type form element
@@ -25,18 +34,18 @@ class simplecaptcha extends HTML_QuickForm_input implements templatable {
     }
 
     /** @var string html for help button, if empty then no help */
-    var $_helpbutton = '';
+    public $_helpbutton = '';
 
     /**
      * constructor
      *
-     * @param string $elementName (optional) name of the simmple captcha element
-     * @param string $elementLabel (optional) label for simple captcha element
+     * @param string $elementname (optional) name of the simmple captcha element
+     * @param string $elementlabel (optional) label for simple captcha element
      * @param mixed $attributes (optional) Either a typical HTML attribute string
      *              or an associative array
      */
-    public function __construct($elementName = null, $elementLabel = null, $attributes = null) {
-        parent::__construct($elementName, $elementLabel, $attributes);
+    public function __construct($elementname = null, $elementlabel = null, $attributes = null) {
+        parent::__construct($elementname, $elementlabel, $attributes);
         $this->_type = 'simplecaptcha';
     }
 
@@ -47,7 +56,7 @@ class simplecaptcha extends HTML_QuickForm_input implements templatable {
      */
     public function toHtml() {
         global $CFG;
-        require_once($CFG->dirroot.'/lib/simplecaptchalib.php');
+        require_once($CFG->dirroot.'/local/aplcore/moogwai/simplecaptchalib.php');
 
         $size = $this->getAttribute('size') ?? $CFG->simplecaptchastrength ?? 5;
 
@@ -55,10 +64,12 @@ class simplecaptcha extends HTML_QuickForm_input implements templatable {
         $html .= '<div class="row  align-items-center">';
         $html .= '<div class="col" id="'.$this->getName().'-challenge">'.simplecaptcha_get_challenge_html().'</div>';
         $html .= '<div class="col"><input class="form-control" type="text" name="'.$this->getName().'" size="'.$size.'"></div>';
-        $html .= '<div class="col"><button class="btn btn-secondary simplecaptcha-updater" id="'.$this->getName().'-reload">'.get_string('reload').'</button></div>';
+        $html .= '<div class="col">';
+        $html .= '<button class="btn btn-secondary simplecaptcha-updater" id="'.$this->getName().'-reload">';
+        $html .= get_string('reload').'</button></div>';
         $html .= '</div>';
         $html .= '</div>';
-        return $html; 
+        return $html;
     }
 
     /**
@@ -66,7 +77,7 @@ class simplecaptcha extends HTML_QuickForm_input implements templatable {
      *
      * @return string html for help button
      */
-    function getHelpButton(){
+    public function getHelpButton() {
         return $this->_helpbutton;
     }
 
@@ -78,7 +89,7 @@ class simplecaptcha extends HTML_QuickForm_input implements templatable {
      */
     public function verify($responsestr) {
         global $CFG;
-        require_once($CFG->dirroot.'/local/aplcore/simplecaptchalib.php');
+        require_once($CFG->dirroot.'/local/aplcore/moogwai/simplecaptchalib.php');
 
         $response = simplecaptcha_check_response($responsestr);
         if (!$response['isvalid']) {
@@ -90,6 +101,12 @@ class simplecaptcha extends HTML_QuickForm_input implements templatable {
         return true;
     }
 
+    /**
+     * Exports the element data for its template.
+     *
+     * @param renderer_base $output
+     * @return array
+     */
     public function export_for_template(renderer_base $output) {
         $context = $this->export_for_template_base($output);
         $context['html'] = $this->toHtml();
@@ -100,6 +117,7 @@ class simplecaptcha extends HTML_QuickForm_input implements templatable {
      * Get force LTR option.
      *
      * @return bool
+     * @SuppressWarnings(PHPMD.BooleanGetMethodName)
      */
     public function get_force_ltr() {
         return true;
@@ -107,4 +125,8 @@ class simplecaptcha extends HTML_QuickForm_input implements templatable {
 
 }
 
-MoodleQuickForm::registerElementType('simplecaptcha', $CFG->dirroot.'/local/aplcore/classes/moogwai/form/elements/simplecaptcha.class.php', '\\local_aplcore\\moogwai\\form\\elements\\simplecaptcha');
+MoodleQuickForm::registerElementType(
+    'simplecaptcha',
+    $CFG->dirroot.'/local/aplcore/classes/moogwai/form/elements/simplecaptcha.class.php',
+    '\\local_aplcore\\moogwai\\form\\elements\\simplecaptcha'
+);
