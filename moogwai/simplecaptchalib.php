@@ -13,6 +13,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
+
 use local_aplcore\moogwai\moogwai_url;
 
 /**
@@ -25,11 +30,10 @@ use local_aplcore\moogwai\moogwai_url;
  * push in session an expected answer and computes a question image.
  * the expected response will be encrypted with a short duration key
  * So it cannot be "learned" by watching the network.
+ * @return string the captcha image tag.
  */
 function simplecaptcha_get_challenge_html() {
-    global $CFG, $PAGE;
-
-    $captchaimageurl = new moogwai_url('/local_aplcore/moogwai/auth/simplecaptcha.php');
+    $captchaimageurl = new moogwai_url('/local/aplcore/moogwai/auth/simplecaptcha.php');
     $return = '<img src="'.$captchaimageurl.'">';
 
     return $return;
@@ -38,9 +42,11 @@ function simplecaptcha_get_challenge_html() {
 /**
  * Checks the form response, unpacking the encrypted
  * message.
+ * @param string $response the user response.
+ * @return array with isvalid (bool) and error (string or null).
  */
 function simplecaptcha_check_response($response) {
-    global $CFG, $SESSION;
+    global $SESSION;
 
     $clearresponse = simplecapcha_unpack_response($response);
 
@@ -65,6 +71,7 @@ function simplecapcha_unpack_response($response) {
 
 /**
  * Generates a GD image.
+ * @param string|null $type the generator type, defaults to site configuration.
  */
 function simplecaptcha_generate($type) {
     global $CFG;
@@ -81,11 +88,14 @@ function simplecaptcha_generate($type) {
  * @param bool $numbers has numbers
  * @param bool $lcletters has lowercase letters
  * @param bool $ucletters has uppercase letters
+ * @param int $height image height in pixels
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
  */
 function simplecaptcha_generate_glyphs($glyphs = 5, $numbers = true, $lcletters = true, $ucletters = true, $height = 50) {
     global $SESSION, $CFG;
 
-    // Set CAPTCHA length and character set
+    // Set CAPTCHA length and character set.
     $length = $CFG->simplecaptchastrength ?? $glyphs;
     $height = $CFG->simplecaptchaheight ?? $height;
 
@@ -103,31 +113,31 @@ function simplecaptcha_generate_glyphs($glyphs = 5, $numbers = true, $lcletters 
         $chars .= $uclettersset;
     }
 
-    $captchaString = '';
-    // Generate random CAPTCHA string
+    $captchastring = '';
+    // Generate random CAPTCHA string.
     for ($i = 0; $i < $length; $i++) {
-        $captchaString .= $chars[rand(0, strlen($chars) - 1)];
+        $captchastring .= $chars[rand(0, strlen($chars) - 1)];
     }
 
-    // Store in session for validation
-    $SESSION->simplecaptcha = $captchaString;
+    // Store in session for validation.
+    $SESSION->simplecaptcha = $captchastring;
 
     $width = $length * 30 + 20;
 
     // Create image.
     $image = imagecreatetruecolor($width, $height);
-    $bgColor = imagecolorallocate($image, 255, 255, 255);
-    $textColor1 = imagecolorallocate($image, 0, 0, 0);
-    $textColor2 = imagecolorallocate($image, 80, 80, 80);
-    $textColor3 = imagecolorallocate($image, 120, 120, 120);
-    $textColor4 = imagecolorallocate($image, 160, 160, 160);
+    $bgcolor = imagecolorallocate($image, 255, 255, 255);
+    $textcolor1 = imagecolorallocate($image, 0, 0, 0);
+    $textcolor2 = imagecolorallocate($image, 80, 80, 80);
+    $textcolor3 = imagecolorallocate($image, 120, 120, 120);
+    $textcolor4 = imagecolorallocate($image, 160, 160, 160);
 
-    $colors = [$textColor1, $textColor2, $textColor3, $textColor4];
+    $colors = [$textcolor1, $textcolor2, $textcolor3, $textcolor4];
 
-    $noiseColor = imagecolorallocate($image, 100, 100, 100);
+    $noisecolor = imagecolorallocate($image, 100, 100, 100);
 
-    // Fill background
-    imagefill($image, 0, 0, $bgColor);
+    // Fill background.
+    imagefill($image, 0, 0, $bgcolor);
 
     // Add noise lines.
     for ($i = 0; $i < 8; $i++) {
@@ -137,7 +147,7 @@ function simplecaptcha_generate_glyphs($glyphs = 5, $numbers = true, $lcletters 
             rand(0, $height),
             rand(0, $width),
             rand(0, $height),
-            $noiseColor
+            $noisecolor
         );
     }
 
@@ -147,33 +157,33 @@ function simplecaptcha_generate_glyphs($glyphs = 5, $numbers = true, $lcletters 
             $image,
             rand(0, $width),
             rand(0, $height),
-            $noiseColor
+            $noisecolor
         );
     }
 
     // Add text with distortion.
     $x = 20;
     $y = 35;
-    $fontSize = 24;
+    $fontsize = 24;
     $font = $CFG->dirroot.'/local/aplcore/fonts/CookieCrisp-L36ly.ttf';
 
-    for ($i = 0; $i < strlen($captchaString); $i++) {
-        $char = $captchaString[$i];
+    for ($i = 0; $i < strlen($captchastring); $i++) {
+        $char = $captchastring[$i];
         $angle = rand(-15, 15);
-        $offsetX = rand(5, 10);
+        $offsetx = rand(5, 10);
         $cix = rand(0, 3);
-        $X = $x + $offsetX;
-        $Y = $y + rand(-5, 5);
+        $posx = $x + $offsetx;
+        $posy = $y + rand(-5, 5);
 
         debug_trace($colors[$cix]);
-        debug_trace("$X, $Y, $char");
+        debug_trace("$posx, $posy, $char");
 
         imagettftext(
             $image,
-            $fontSize,
+            $fontsize,
             $angle,
-            $X,
-            $Y,
+            $posx,
+            $posy,
             $colors[$cix],
             $font,
             $char
@@ -181,9 +191,8 @@ function simplecaptcha_generate_glyphs($glyphs = 5, $numbers = true, $lcletters 
         $x += 30;
     }
 
-    // Output image
+    // Output image.
     header('Content-type: image/png');
     imagepng($image);
     imagedestroy($image);
-
 }

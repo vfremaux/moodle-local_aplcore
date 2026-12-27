@@ -12,7 +12,7 @@
  * @package    local_aplcore
  */
 
-require(__DIR__.'../../../../config.php');
-require_once($CFG->dirroot.'/local_aplcore/moogwai/simplecaptchalib.php');
+require(__DIR__.'/../../../../config.php');
+require_once($CFG->dirroot.'/local/aplcore/moogwai/simplecaptchalib.php');
 
 simplecaptcha_generate($CFG->captchatype ?? 'glyphs');

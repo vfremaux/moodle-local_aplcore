@@ -39,3 +39,15 @@ Licensing : self token. Sites owned by the license distributor can declare a sha
 X.X.0012 (2026111204)
 #######################################
 Licensing : the last valid license status is kept for a 30 days grace period (GRACE_PERIOD, after the normal 10 days validity) when the license router can not be reached or gives no license decision (provider/proxy errors, empty answer), instead of dropping the pro features of a licensed site. A refusal ("CHECK FAILURE : nnn") still invalidates the status at once, and a NEW key never inherits the status of the former one. Fixed license_manager::get_plugin_cached() : reversed get_config() arguments, undefined $matches, state analysis done on the license key instead of the last failure.
+
+X.X.0013 (2026111204)
+#######################################
+Simple captcha : fix wrong paths (image URL, config and library includes) and the templatable interface import, that prevented the captcha form element and its image from loading. Clean up coding style.
+
+Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
+written without spaces.
+Coding style: the header docblock of the PHP files is now followed by a single blank line.
+Coding style: MOODLE_INTERNAL checks are added or moved before the first instruction of the included PHP files.
+
+Fix: the help link of the blocks pointed to a missing page. The new docwrap.php requires login, and only redirects to the
+configured documentation site.

@@ -24,6 +24,7 @@
  * @copyright   2026 Valery Fremaux (www.activeprolearn.com)
  * @license     https://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 namespace local_aplcore;
 
 // phpcs:disable moodle.Commenting.ValidTags.Invalid
