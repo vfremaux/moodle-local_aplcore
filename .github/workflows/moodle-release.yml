@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to be released (e.g. v4.5.0012)'
+        description: 'Tag to be released (e.g. v4.1.0014)'
         required: true
   workflow_run:
     workflows: ["Moodle Plugin CI"]
