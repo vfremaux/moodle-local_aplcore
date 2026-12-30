@@ -97,7 +97,7 @@ class local_aplcore_external extends external_api {
         $name = $options['name'];
         unset($options['name']);
         if (isset($options['file'])) {
-            require_once($CFG->dirroot . '/' . $options['file']);
+            require_once($CFG->dirroot.'/'.$options['file']);
             unset($options['file']);
         }
         $courseselector = new $classname($name, $options);

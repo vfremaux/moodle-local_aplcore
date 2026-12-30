@@ -27,6 +27,7 @@ namespace local_aplcore;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Autoloader class.
@@ -86,6 +87,7 @@ class pro_autoloader {
 
     /**
      * Needed by the hook API
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public static function callback_register(\core\hook\after_config $hook): void {
         self::register();

@@ -59,7 +59,7 @@ unset($options['class']);
 $name = $options['name'];
 unset($options['name']);
 if (isset($options['file'])) {
-    require_once($CFG->dirroot . '/' . $options['file']);
+    require_once($CFG->dirroot.'/'.$options['file']);
     unset($options['file']);
 }
 $courseselector = new $classname($name, $options);

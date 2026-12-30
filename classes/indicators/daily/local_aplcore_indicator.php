@@ -76,7 +76,7 @@ class aplcore_indicator extends zabbix_indicator {
                 continue;
             }
             $this->licencedplugins[$lp->plugin] = $lp; // Confirm in $this.
-            $teststates[] = '[' . $lp->plugin . '.status]';
+            $teststates[] = '['.$lp->plugin.'.status]';
         }
 
         $licenseends = [];
@@ -85,9 +85,9 @@ class aplcore_indicator extends zabbix_indicator {
                 // May use a licensekey but not APLCore.
                 continue;
             }
-            $licenseends[] = '[' . $lp->plugin . '.end]';
+            $licenseends[] = '['.$lp->plugin.'.end]';
         }
-        self::$submodes = implode(',', $teststates) . ',' . implode(',', $licenseends);
+        self::$submodes = implode(',', $teststates).','.implode(',', $licenseends);
 
         $this->states = $this->load_states();
     }
@@ -139,7 +139,7 @@ class aplcore_indicator extends zabbix_indicator {
             return;
         }
 
-        include_once($CFG->dirroot . '/local/aplcore/pro/lib.php');
+        include_once($CFG->dirroot.'/local/aplcore/pro/lib.php');
 
         $licensemanager = \local_aplcore\license_manager::instance();
 

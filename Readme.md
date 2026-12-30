@@ -51,3 +51,12 @@ Coding style: MOODLE_INTERNAL checks are added or moved before the first instruc
 
 Fix: the help link of the blocks pointed to a missing page. The new docwrap.php requires login, and only redirects to the
 configured documentation site.
+
+X.X.0014 (2026111204)
+#######################################
+Moodle 4.1 : there is no hook API in this version, so the "pro" class loader is now registered by the new earlylib.php, included by local/libloader.php. The config.php file must include local/libloader.php before lib/setup.php. The core classes that got a namespace after 4.1 (core_external\*, core\output\renderer_base, renderable and templatable) are aliased to the 4.1 classes, so that the web services and the form elements shared with the 4.5 branch run unchanged.
+
+X.X.0015
+#######################################
+Coding style: phpcs and phpmd fixes (docblocks, short arrays, language strings order, unused variables...). No
+functional change.

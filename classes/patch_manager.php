@@ -102,9 +102,9 @@ class patch_manager {
             $pluginroot = core_component::get_plugin_directory('local', 'aplcore');
         }
         if ($patchroot === null) {
-            $patchroot = $pluginroot . '/__patch';
+            $patchroot = $pluginroot.'/__patch';
         }
-        $referenceroot = $pluginroot . '/__reference';
+        $referenceroot = $pluginroot.'/__reference';
 
         if (!is_dir($patchroot)) {
             $this->add_report_entry(null, 'error', "Patch directory not found: {$patchroot}");
@@ -296,7 +296,7 @@ class patch_manager {
                     $relpath,
                     'warning',
                     "Nested PATCH+ marker detected at line ".($idx + 1).
-                    "; block opened at line " . ($openidx + 1) . " discarded."
+                    "; block opened at line ".($openidx + 1)." discarded."
                 );
                 $openidx = $idx;
                 $reason = trim($m[1]);
@@ -307,7 +307,7 @@ class patch_manager {
             $this->add_report_entry(
                 $relpath,
                 'error',
-                "PATCH+ marker without a matching PATCH- (line " . ($openidx + 1) . ")."
+                "PATCH+ marker without a matching PATCH- (line ".($openidx + 1).")."
             );
         }
 
@@ -359,7 +359,7 @@ class patch_manager {
             return [
                 'applied' => false,
                 'status' => 'error',
-                'message' => "Insertion point could not be uniquely located (" . implode(', ', $detail) . ").",
+                'message' => "Insertion point could not be uniquely located (".implode(', ', $detail).").",
                 'lines' => $corelines,
             ];
         }
@@ -564,7 +564,7 @@ class patch_manager {
      * @param string $corefile
      */
     protected function backup_corefile(string $corefile): bool {
-        $backupfile = $corefile . '.bak.' . date('Ymd_His');
+        $backupfile = $corefile.'.bak.'.date('Ymd_His');
         return $this->sudo_copy($corefile, $backupfile);
     }
 
@@ -632,8 +632,8 @@ class patch_manager {
             $this->add_report_entry(
                 null,
                 'error',
-                "Privileged copy is not supported: exec() is forbidden in Moodle plugins. " .
-                "Clear the 'sudoer' setting and configure filesystem permissions (ACL, " .
+                "Privileged copy is not supported: exec() is forbidden in Moodle plugins. ".
+                "Clear the 'sudoer' setting and configure filesystem permissions (ACL, ".
                 "ownership or setgid) so the web-server user can write to Moodle's dirroot."
             );
             return false;
@@ -650,7 +650,7 @@ class patch_manager {
             $this->add_report_entry(
                 null,
                 'error',
-                "Destination is not writable by the web-server user: {$destination}. " .
+                "Destination is not writable by the web-server user: {$destination}. ".
                 "Configure filesystem permissions so the web-server user can write to Moodle's dirroot."
             );
             return false;

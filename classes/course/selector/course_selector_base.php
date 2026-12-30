@@ -274,8 +274,8 @@ abstract class course_selector_base {
         $template = new StdClass();
 
         // Get the list of requested courses.
-        $search = optional_param($this->name . '_searchtext', '', PARAM_TEXT);
-        if (optional_param($this->name . '_clearbutton', false, PARAM_BOOL)) {
+        $search = optional_param($this->name.'_searchtext', '', PARAM_TEXT);
+        if (optional_param($this->name.'_clearbutton', false, PARAM_BOOL)) {
             $search = '';
         }
         $groupedcourses = $this->find_courses($search);
@@ -497,7 +497,7 @@ abstract class course_selector_base {
         // Prepend the table alias.
         if ($c) {
             foreach ($fields as &$field) {
-                $field = $c . '.' . $field;
+                $field = $c.'.'.$field;
             }
         }
         return implode(',', $fields);
@@ -615,25 +615,25 @@ abstract class course_selector_base {
      */
     protected function output_optgroup($groupname, $courses) {
         if (!empty($courses)) {
-            $output = '  <optgroup label="' . htmlspecialchars($groupname) . ' (' . count($courses) . ')">' . "\n";
+            $output = '  <optgroup label="'.htmlspecialchars($groupname).' ('.count($courses).')">'."\n";
             foreach ($courses as $course) {
                 $attributes = '';
                 $attributes .= ' selected="selected"';
                 unset($this->selected[$course->id]);
-                $output .= '    <option' . $attributes . ' value="' . $course->id . '">' .
-                        $this->output_course($course) . "</option>\n";
+                $output .= '    <option'.$attributes.' value="'.$course->id.'">'.
+                        $this->output_course($course)."</option>\n";
                 if (!empty($course->infobelow)) {
                     /*
                      * 'Poor man's indent' here is because CSS styles do not work
                      * in select options, except in Firefox.
                      */
-                    $output .= '    <option disabled="disabled" class="courseselector-infobelow">' .
-                            '&nbsp;&nbsp;&nbsp;&nbsp;' . s($course->infobelow) . '</option>';
+                    $output .= '    <option disabled="disabled" class="courseselector-infobelow">'.
+                            '&nbsp;&nbsp;&nbsp;&nbsp;'.s($course->infobelow).'</option>';
                 }
             }
         } else {
-            $output = '  <optgroup label="' . htmlspecialchars($groupname) . '">' . "\n";
-            $output .= '    <option disabled="disabled">&nbsp;</option>' . "\n";
+            $output = '  <optgroup label="'.htmlspecialchars($groupname).'">'."\n";
+            $output .= '    <option disabled="disabled">&nbsp;</option>'."\n";
         }
         $output .= "  </optgroup>\n";
         return $output;
@@ -652,7 +652,7 @@ abstract class course_selector_base {
             foreach ($this->extrafields as $field) {
                 $displayfields[] = $course->{$field};
             }
-            $out .= ' (' . implode(', ', $displayfields) . ')';
+            $out .= ' ('.implode(', ', $displayfields).')';
         }
         return $out;
     }
@@ -694,12 +694,12 @@ abstract class course_selector_base {
         } else {
             $checked = '';
         }
-        $name = 'courseselector_' . $name;
-        $output = '<p><input type="hidden" name="' . $name . '" value="0" />' .
+        $name = 'courseselector_'.$name;
+        $output = '<p><input type="hidden" name="'.$name.'" value="0" />'.
                 // For the benefit of brain-dead IE, the id must be different from the name of the hidden form field above.
                 // It seems that document.getElementById('frog') in IE will return and element with name="frog".
-                '<input type="checkbox" id="' . $name . 'id" name="' . $name . '" value="1"' . $checked . ' /> ' .
-                '<label for="' . $name . 'id">' . $label . "</label></p>\n";
+                '<input type="checkbox" id="'.$name.'id" name="'.$name.'" value="1"'.$checked.' /> '.
+                '<label for="'.$name.'id">'.$label."</label></p>\n";
         return $output;
     }
 
@@ -767,10 +767,10 @@ function courses_search_sql(
     // If we have a $search string, put a field LIKE '$search%' condition on each field.
     if ($search) {
         $conditions = [
-            $conditions[] = $c . 'fullname',
+            $conditions[] = $c.'fullname',
         ];
         foreach ($extrafields as $field) {
-            $conditions[] = $c . $field;
+            $conditions[] = $c.$field;
         }
         if ($searchanywhere) {
             $searchparam = '%'.$search.'%';

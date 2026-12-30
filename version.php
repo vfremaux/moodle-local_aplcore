@@ -38,5 +38,5 @@ $plugin->supported = [403, 405];
 // Optional dependency to report_zabbix when installed for zabbix reporting.
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0013';
+$plugin->codeincrement = '4.5.0015';
 $plugin->privacy = 'private';
